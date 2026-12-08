@@ -1,0 +1,60 @@
+============================================================================================
+DAY 2 PROTOCOL: EVALUATION ON VALIDATION WINDOW (FINAL TEST SET FROZEN)
+============================================================================================
+Fit Partition (Train):   2024-01-05 -> 2025-03-31 (15815 hours)
+Eval Partition (Val):     2025-04-01 -> 2025-09-30 (6405 hours)
+Frozen Final Test Year:   2025-10-01 -> 2026-09-30 (Held out for Day 3 final scoring)
+
+Eligible Validation Hours: 6405 / 6405 (Excluded: 0 hours, 0.00%)
+
+============================================================================================
+1. HOURLY CLOUD COVER BENCHMARK LADDER (VALIDATION SET: MAE IN pp vs. ERA5)
+============================================================================================
+Method                                       | 1-Day MAE (pp)   | 3-Day MAE (pp)  
+--------------------------------------------------------------------------------------------
+Baseline 0a: Global Train Median             |      36.14 pp    |      36.14 pp
+Baseline 0b: Site x Month Climatology Median |      35.79 pp    |      35.79 pp
+Raw GFS Global                               |      27.16 pp    |      29.48 pp
+Raw ICON Global                              |      24.32 pp    |      26.85 pp
+Raw ECMWF IFS                                |      24.84 pp    |      27.65 pp
+Mean-Debiased GFS                            |      26.90 pp    |      29.21 pp
+Mean-Debiased ICON                           |      23.10 pp    |      25.79 pp
+Mean-Debiased ECMWF                          |      23.26 pp    |      26.33 pp
+Median-Debiased GFS                          |      27.16 pp    |      29.48 pp
+Median-Debiased ICON                         |      24.32 pp    |      26.85 pp
+Median-Debiased ECMWF                        |      24.51 pp    |      27.65 pp
+Equal-Weight Ensemble MEAN                   |      19.60 pp    |      22.56 pp
+Equal-Weight Ensemble MEDIAN                 |      20.89 pp    |      23.84 pp
+
+============================================================================================
+2. PER-SITE 1-DAY MAE BREAKDOWN (VALIDATION SET)
+============================================================================================
+Site ID         | Region         | n_hrs  | GFS 1d    | ICON 1d   | ECMWF 1d  | Ens Mean  | Ens Med  
+--------------------------------------------------------------------------------------------
+big_bend        | West TX Desert | 1281   |  26.39 pp |  23.56 pp |  23.39 pp |  18.67 pp |  19.33 pp
+brazos_bend     | Coastal Plain  | 1281   |  30.12 pp |  26.77 pp |  30.79 pp |  23.40 pp |  25.27 pp
+enchanted_rock  | Hill Country   | 1281   |  26.85 pp |  23.88 pp |  25.48 pp |  19.57 pp |  20.95 pp
+guadalupe_mtns  | West TX Desert | 1281   |  24.44 pp |  22.93 pp |  19.58 pp |  16.50 pp |  18.11 pp
+lost_maples     | Hill Country   | 1281   |  28.01 pp |  24.47 pp |  24.96 pp |  19.83 pp |  20.79 pp
+
+============================================================================================
+3. RETROSPECTIVE NIGHTLY PARK-SELECTION (VALIDATION SET: 183 NIGHTS)
+============================================================================================
+Eligible Complete Nights: 183 / 183 (Excluded: 0)
+Training Climatology Champion: big_bend
+
+Selection Strategy                     | Mean Cloud at Pick   | Mean Regret    | Within-5-pp Rate
+--------------------------------------------------------------------------------------------
+Static Climatology (Always big_bend)   |           38.39%    |    24.41 pp    |         42.6%
+Monthly Climatology Champion           |           37.38%    |    23.40 pp    |         47.0%
+1-Day: Raw GFS Pick                    |           26.39%    |    12.41 pp    |         63.4%
+1-Day: Raw ICON Pick                   |           21.87%    |     7.89 pp    |         68.3%
+1-Day: Raw ECMWF Pick                  |           22.62%    |     8.64 pp    |         68.3%
+1-Day: Ensemble Mean Pick              |           21.29%    |     7.31 pp    |         72.7%
+1-Day: Ensemble Median Pick            |           22.04%    |     8.06 pp    |         71.0%
+3-Day: Raw GFS Pick                    |           26.95%    |    12.96 pp    |         59.6%
+3-Day: Raw ICON Pick                   |           27.08%    |    13.10 pp    |         59.0%
+3-Day: Raw ECMWF Pick                  |           25.37%    |    11.39 pp    |         64.5%
+3-Day: Ensemble Mean Pick              |           23.35%    |     9.37 pp    |         66.7%
+3-Day: Ensemble Median Pick            |           24.70%    |    10.72 pp    |         64.5%
+============================================================================================

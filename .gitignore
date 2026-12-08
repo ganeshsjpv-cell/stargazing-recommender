@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.cache*
+.live_cache*
+de421.bsp
+.DS_Store
+data/*.tif
+data/*.zip
+data/*.png
+data/*.parquet

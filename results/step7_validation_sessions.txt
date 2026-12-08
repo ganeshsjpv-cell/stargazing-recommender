@@ -1,0 +1,83 @@
+==============================================================================
+STEP 7: CLEARSKY TWO-HOUR SESSION BACKTEST
+==============================================================================
+Validation: 2025-04-01 through 2025-09-30
+Eligible nights: 183 / 183
+Candidate sessions across eligible nights: 4,315
+
+1-DAY FORECAST
+           Strategy  Nights  ERA5 cloud (%)  Cloud regret (pp)  Moon index  Mean SQM  Top-2 dark (%)
+         Cloud only     183          19.596             11.836       0.163    21.487          31.148
+       Cloud + Moon     183          19.659             11.900       0.111    21.504          30.601
+    ClearSky (5 pp)     183          20.379             12.619       0.112    21.624          45.902
+ERA5 hindsight rule     183           8.523              0.763       0.111    21.684          49.727
+Adding Moon preference changed park or time: 55 / 183 nights.
+  On changed nights: ERA5 cloud change +0.21 pp; Moon-index change -0.173.
+Allowing a 0.05 Moon-index tolerance and preferring darker parks changed the park on 32 / 183 nights.
+
+1-DAY: WHAT CHANGED AT 10 PP VS. 5 PP?
+Different park or start time: 29 / 183 nights
+Different park: 22 / 183 nights
+Among the 29 changed nights:
+  Darker park at 10 pp:     18
+  Lower Moon index at 10 pp: 22
+  Mean ERA5 cloud change:   -0.44 pp
+  Median ERA5 cloud change: +1.00 pp
+  >10 pp cloudier at 10 pp: 10
+  >10 pp clearer at 10 pp:  6
+
+3-DAY FORECAST
+           Strategy  Nights  ERA5 cloud (%)  Cloud regret (pp)  Moon index  Mean SQM  Top-2 dark (%)
+         Cloud only     183          23.552             15.792       0.178    21.453          30.055
+       Cloud + Moon     183          23.495             15.736       0.114    21.424          25.137
+    ClearSky (5 pp)     183          23.543             15.783       0.117    21.521          37.158
+ERA5 hindsight rule     183           8.523              0.763       0.111    21.684          49.727
+Adding Moon preference changed park or time: 61 / 183 nights.
+  On changed nights: ERA5 cloud change -0.17 pp; Moon-index change -0.191.
+Allowing a 0.05 Moon-index tolerance and preferring darker parks changed the park on 27 / 183 nights.
+
+3-DAY: WHAT CHANGED AT 10 PP VS. 5 PP?
+Different park or start time: 33 / 183 nights
+Different park: 27 / 183 nights
+Among the 33 changed nights:
+  Darker park at 10 pp:     22
+  Lower Moon index at 10 pp: 20
+  Mean ERA5 cloud change:   +7.32 pp
+  Median ERA5 cloud change: +2.00 pp
+  >10 pp cloudier at 10 pp: 12
+  >10 pp clearer at 10 pp:  6
+
+CLOUD-TOLERANCE SENSITIVITY
+Horizon  Cloud tolerance (pp)  ERA5 cloud (%)  Moon index  Mean SQM  Park changed vs 0 pp (%)
+  1-day                 0.000          19.244       0.137    21.551                     0.000
+  1-day                 5.000          20.379       0.112    21.624                    21.311
+  1-day                10.000          20.310       0.103    21.673                    31.694
+  3-day                 0.000          22.931       0.149    21.498                     0.000
+  3-day                 5.000          23.543       0.117    21.521                    15.301
+  3-day                10.000          24.863       0.105    21.549                    28.415
+
+==============================================================================
+EXAMPLE | NIGHT OF 2025-07-01 | 1-DAY FORECAST | 5 PP DEFAULT
+==============================================================================
+
+Recommended: Brazos Bend SP
+  Local time: Jul 01 23:00 CDT to Jul 02 01:00 CDT
+  Forecast cloud: 48.7% mean; 71.0% at the cloudiest sample
+  Moon: crosses the horizon during the session; 44% illuminated; exposure index 0.078
+  Site darkness: rank 5 of 5; SQM 19.85 mag/arcsec²
+  ERA5 reference for retrospective evaluation: 72.3%
+
+Alternative: Big Bend NP
+  Local time: Jul 02 02:00 CDT to Jul 02 04:00 CDT
+  Forecast cloud: 85.8% mean; 88.7% at the cloudiest sample
+  Moon: below the horizon at all three samples; 46% illuminated; exposure index 0.000
+  Site darkness: rank 1 of 5; SQM 21.99 mag/arcsec²
+  ERA5 reference for retrospective evaluation: 100.0%
+
+Why this pick: tonight's cloud cutoff was 53.7% and the Moon-index cutoff was 0.128.
+Brazos Bend SP was the only park with a session that passed both filters.
+Within the winning darkness rank, the rule preferred lower forecast cloud.
+Saved results/step7_validation_summary.csv
+Saved results/step7_validation_sensitivity.csv
+Saved results/step7_validation_picks.csv
+Saved results/step7_validation_5pp_vs_10pp.csv

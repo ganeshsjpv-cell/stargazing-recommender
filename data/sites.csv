@@ -1,0 +1,6 @@
+site_id,name,region,timezone,lat,lon,elevation_m,artificial_mcd_2015,total_mcd_2015,lp_index_2025,sqm_2025,artificial_mcd_2025,total_mcd_2025,brightness_change_10yr_pct
+brazos_bend,Brazos Bend SP,Coastal Plain,America/Chicago,29.375186,-95.592588,14,0.4673992,0.6413992,6.2,19.85,1.0788,1.2528,95.3
+enchanted_rock,Enchanted Rock SNA,Hill Country,America/Chicago,30.50538,-98.81984,453,0.015303873,0.18930387,0.26,21.75,0.0452,0.2192,15.8
+lost_maples,Lost Maples SNA,Hill Country,America/Chicago,29.81522,-99.575052,548,0.010012108,0.1840121,0.15,21.85,0.0261,0.2001,8.7
+big_bend,Big Bend NP,West TX Desert,America/Chicago,29.270408,-103.300417,1646,0.0,0.174,0.008,21.99,0.0014,0.1754,0.8
+guadalupe_mtns,Guadalupe Mountains NP,West TX Desert,America/Denver,31.8937,-104.82214,1747,0.0065549565,0.18055496,0.21,21.79,0.0365,0.2105,16.6

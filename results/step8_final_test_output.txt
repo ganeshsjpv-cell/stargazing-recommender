@@ -1,0 +1,95 @@
+====================================================================================
+STEP 8: FROZEN FINAL TEST YEAR EVALUATION (OCT 2025 - SEP 2026)
+====================================================================================
+Test Period: 2025-10-01 through 2026-09-30
+Frozen Rule: cloud_tol=5.0 pp | moon_tol=0.05 | sun <= -18.0 deg
+
+1. HOURLY CLOUD ACCURACY (MAE vs. ERA5) — Eligible: 12,481 / 12,775 hrs (Excluded: 294, 2.30%)
+                          Forecast Model  1-Day MAE (pp)  3-Day MAE (pp)
+     Site x Month Climatology (Pre-Test)           33.78           33.78
+                          Raw GFS Global           23.01           27.11
+                         Raw ICON Global           21.83           24.79
+                           Raw ECMWF IFS           17.22           20.61
+   Equal-Weight Ensemble Mean (ClearSky)           16.90           20.26
+Constrained L1 Learned Ensemble (Step 5)           16.32           19.44
+
+1B. PER-SITE 1-DAY HOURLY MAE BREAKDOWN (FINAL TEST YEAR)
+       Site ID         Region  Hours  GFS 1d (pp)  ICON 1d (pp)  ECMWF 1d (pp)  Ensemble 1d (pp)
+      big_bend West TX Desert   2496        23.09         22.65          15.50             16.80
+   brazos_bend  Coastal Plain   2496        24.13         24.14          20.10             19.02
+enchanted_rock   Hill Country   2496        22.14         20.27          17.72             16.35
+guadalupe_mtns West TX Desert   2497        22.76         21.30          15.91             15.89
+   lost_maples   Hill Country   2496        22.92         20.82          16.85             16.45
+
+====================================================================================
+2. TWO-HOUR DARK-SKY SESSION BACKTEST (2025-10-01 through 2026-09-30)
+====================================================================================
+Eligible complete nights (all 5 parks active): 357 / 365
+Candidate dark 2-hour sessions evaluated:      8,649
+
+1-DAY FORECAST HORIZON
+           Strategy  Nights  ERA5 cloud (%)  Cloud regret (pp)  Within 5 pp (%)  Moon index  Mean SQM  Top-2 dark (%)
+ Always Big Bend NP     357          28.098             22.370           48.739       0.193    21.990         100.000
+         Cloud only     357          14.506              8.778           68.347       0.234    21.525          42.297
+       Cloud + Moon     357          14.333              8.605           68.627       0.164    21.556          38.375
+    ClearSky (5 pp)     357          14.673              8.945           66.667       0.167    21.641          56.022
+ERA5 hindsight rule     357           6.326              0.598          100.000       0.160    21.712          60.224
+Adding Moon preference changed park or time: 141 / 357 nights.
+  On changed nights: ERA5 cloud change -0.44 pp; Moon-index change -0.178.
+Adding site darkness preference (0.05 Moon tol) changed the park on 74 / 357 nights.
+
+3-DAY FORECAST HORIZON
+           Strategy  Nights  ERA5 cloud (%)  Cloud regret (pp)  Within 5 pp (%)  Moon index  Mean SQM  Top-2 dark (%)
+ Always Big Bend NP     357          29.691             23.963           49.020       0.193    21.990         100.000
+         Cloud only     357          17.893             12.164           64.146       0.232    21.497          40.616
+       Cloud + Moon     357          18.076             12.347           62.745       0.169    21.523          38.375
+    ClearSky (5 pp)     357          18.846             13.118           60.504       0.172    21.649          53.221
+ERA5 hindsight rule     357           6.326              0.598          100.000       0.160    21.712          60.224
+Adding Moon preference changed park or time: 140 / 357 nights.
+  On changed nights: ERA5 cloud change +0.47 pp; Moon-index change -0.159.
+Adding site darkness preference (0.05 Moon tol) changed the park on 68 / 357 nights.
+
+====================================================================================
+3. FOUR-SEASON TEST BREAKDOWN (1-DAY HOURLY MAE & CLEARSKY SESSION PICKS)
+====================================================================================
+      Season  Nights  GFS 1d MAE  ICON 1d MAE  ECMWF 1d MAE  Ens 1d MAE  ClearSky ERA5 Cloud (%)  ClearSky Regret (pp)  ClearSky Moon Index  ClearSky Mean SQM  Top-2 Dark (%)
+  Fall (SON)      91       22.19        19.88         16.93       15.50                    15.70                 10.43                 0.15              21.68           64.84
+Winter (DJF)      90       19.82        19.12         14.66       15.18                    12.48                  5.81                 0.19              21.66           53.33
+Spring (MAM)      84       23.35        21.94         17.16       17.37                    13.85                  7.93                 0.20              21.69           51.19
+Summer (JJA)      92       26.62        26.33         20.05       19.56                    16.56                 11.47                 0.13              21.54           54.35
+
+3B. PARK SELECTION SHARE ACROSS THE TEST YEAR (1-DAY HORIZON)
+ Darkness Rank                   Park  SQM 2025  Cloud Only Picks  Cloud Only (%)  ClearSky Picks  ClearSky (%)
+             1            Big Bend NP      22.0               119            33.3             150          42.0
+             2        Lost Maples SNA      21.9                32             9.0              50          14.0
+             3 Guadalupe Mountains NP      21.8                93            26.1              89          24.9
+             4     Enchanted Rock SNA      21.8                52            14.6              24           6.7
+             5         Brazos Bend SP      19.9                61            17.1              44          12.3
+
+====================================================================================
+TEST-YEAR EXAMPLE | NIGHT OF 2026-03-28 | 1-DAY FORECAST | FROZEN 5 PP RULE
+====================================================================================
+
+Recommended: Lost Maples SNA
+  Local time: Mar 29 02:00 CDT to Mar 29 04:00 CDT
+  Forecast cloud: 3.7% mean; 5.3% at the cloudiest sample
+  Moon: above the horizon at all three samples; 85% illuminated; exposure index 0.441
+  Site darkness: rank 2 of 5; SQM 21.85 mag/arcsec²
+  ERA5 reference for retrospective evaluation: 0.0%
+
+Alternative: Enchanted Rock SNA
+  Local time: Mar 29 02:00 CDT to Mar 29 04:00 CDT
+  Forecast cloud: 0.0% mean; 0.0% at the cloudiest sample
+  Moon: above the horizon at all three samples; 85% illuminated; exposure index 0.433
+  Site darkness: rank 4 of 5; SQM 21.75 mag/arcsec²
+  ERA5 reference for retrospective evaluation: 0.0%
+
+Why this pick: tonight's cloud cutoff was 5.0% and the Moon-index cutoff was 0.447.
+3 parks had sessions that passed both filters. Lost Maples SNA had the best darkness rank among them.
+
+Saved results/step8_test_hourly_mae.csv
+Saved results/step8_test_per_site_mae.csv
+Saved results/step8_test_session_summary.csv
+Saved results/step8_test_seasonal_breakdown.csv
+Saved results/step8_test_park_distribution.csv
+Saved results/step8_test_nightly_picks.csv

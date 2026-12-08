@@ -1,0 +1,23 @@
+========================================================================================
+STEP 5: CONSTRAINED L1 (MAE) CLOUD ENSEMBLE vs. EQUAL-WEIGHT MEAN
+========================================================================================
+Training Rows (<= 2025-03-31):             14730
+Validation Rows (2025-04-01..2025-09-30):  6405
+
+--- Horizon: DAY1 ---
+Learned Equation: clip(-0.00 + 0.255*GFS + 0.474*ECMWF + 0.271*ICON, 0, 100)
+Method                         | Val Hourly MAE   | Val Nightly Regret   | Within-5-pp Rate
+----------------------------------------------------------------------------------------
+Equal-Weight Mean (1/3 each)   |      19.60 pp    |           7.31 pp    |         72.7%
+Learned Constrained Ensemble   |      19.73 pp    |           7.23 pp    |         72.7%
+✓ Decision for day1: Keeping Equal-Weight Mean as default (simpler / lower or tied regret).
+
+--- Horizon: DAY3 ---
+Learned Equation: clip(-0.00 + 0.171*GFS + 0.566*ECMWF + 0.262*ICON, 0, 100)
+Method                         | Val Hourly MAE   | Val Nightly Regret   | Within-5-pp Rate
+----------------------------------------------------------------------------------------
+Equal-Weight Mean (1/3 each)   |      22.56 pp    |           9.37 pp    |         66.7%
+Learned Constrained Ensemble   |      23.09 pp    |           9.47 pp    |         66.7%
+✓ Decision for day3: Keeping Equal-Weight Mean as default (simpler / lower or tied regret).
+
+✓ Updated data/master_training_data.parquet with canonical 'pred_cloud_day1' and 'pred_cloud_day3'.

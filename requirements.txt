@@ -1,0 +1,12 @@
+numpy
+pandas
+pyarrow
+scipy
+matplotlib
+skyfield
+openmeteo-requests
+requests-cache
+retry-requests
+streamlit
+folium
+streamlit-folium
